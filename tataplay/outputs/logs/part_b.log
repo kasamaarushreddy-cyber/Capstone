@@ -1,0 +1,39 @@
+class balance: 514 of 2400 = 21.42%
+recency_days missing: 76 | n features: 16
+split sizes train/val/test: 1440 480 480 | churners: 308 103 103
+leakage: WITH acc 0.983 F1 0.961 | WITHOUT acc 0.823 F1 0.514
+output columns 31 | learned median age 38.0 | scaler mean tenure 22.65 vs full-data mean 22.46
+NaN after transform: 0
+majority  train acc 0.786 | val acc 0.785 prec 0.000 rec 0.000 F1 0.000
+logreg    train acc 0.833 | val acc 0.833 prec 0.646 rec 0.495 F1 0.560
+tree      train acc 1.000 | val acc 0.750 prec 0.429 rec 0.495 F1 0.459
+forest    train acc 1.000 | val acc 0.823 prec 0.625 rec 0.437 F1 0.514
+depth | train acc | val F1
+    1 | 0.815 | 0.434
+    2 | 0.832 | 0.413
+    3 | 0.839 | 0.408
+    4 | 0.844 | 0.422
+    5 | 0.863 | 0.529
+    6 | 0.883 | 0.545
+    7 | 0.908 | 0.488
+    8 | 0.924 | 0.489
+    9 | 0.944 | 0.468
+   10 | 0.957 | 0.440
+logreg: combos 5 fits 25 | best {'clf__C': 100} | CV F1 0.507 std 0.035
+forest: combos 45 fits 225 | best {'clf__max_depth': 8, 'clf__max_features': 5, 'clf__n_estimators': 100} | CV F1 0.439 std 0.061
+logreg: validation-optimal threshold 0.20, validation cost INR 56,400
+forest: validation-optimal threshold 0.30, validation cost INR 53,100
+no-action test cost 123,600 | offer-everybody test cost 113,100
+logreg TEST: TN/FP/FN/TP 275/102/17/86 prec 0.457 rec 0.835 F1 0.591 cost INR 51,000
+forest TEST: TN/FP/FN/TP 310/67/29/74 prec 0.525 rec 0.718 F1 0.607 cost INR 54,900
+SELECTED (by validation cost): forest threshold 0.3
+selected bars: cost 54,900 <= 74,160 ? True | recall 0.718 >= 0.55 ? True | F1 0.607 >= 0.50 ? True
+top-5 RF importances:
+num__support_calls_90d    0.196
+num__recency_days         0.091
+num__tenure_months        0.082
+num__n_success_6m         0.079
+num__hd_hours_per_week    0.067
+LR coefs: {'num__support_calls_90d': 1.075, 'num__tenure_months': -0.511, 'num__n_failed_6m': 0.211}
+reloaded model reproduces test predictions exactly: True
+test_scores.csv rows: 480

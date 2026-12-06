@@ -1,0 +1,6 @@
+(a) no Authorization header -> 401 | wrong URL -> 404
+    client raises LLMError for empty key: HTTP 401 unauthorised: missing or invalid API key: {"error": {"message": "Missing or invalid Authorization header"}}
+    client raises LLMError for wrong url: HTTP 404 not found: wrong URL: {"error": {"message": "Not Found"}}
+(b) max_tokens=3 -> finish_reason length | text: 'I am'
+(c) alone -> I do not know your name. | with history -> Your name is Asha.
+(d) 30 calls: recovered rate limits 3 | total post calls 33

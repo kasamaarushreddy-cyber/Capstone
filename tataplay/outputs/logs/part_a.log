@@ -1,0 +1,93 @@
+
+== subscribers (raw): shape (2415, 17)
+                           dtype  missing  missing_pct
+subscriber_id                str        0         0.00
+city                         str        0         0.00
+plan_id                      str        0         0.00
+tenure_months              int64        0         0.00
+age                      float64       99         4.10
+payment_mode                 str      116         4.80
+auto_renew                   str        0         0.00
+add_on_count               int64        0         0.00
+monthly_recharge_inr       int64        0         0.00
+hours_watched_per_week   float64        0         0.00
+hd_hours_per_week        float64        0         0.00
+sports_hours_per_week    float64        0         0.00
+channels_watched           int64        0         0.00
+support_calls_90d          int64        0         0.00
+closure_request_logged       str        0         0.00
+next_cycle_recharge_inr  float64      516        21.37
+churned                    int64        0         0.00
+
+== recharges (raw): shape (13055, 6)
+              dtype  missing  missing_pct
+recharge_id     str        0          0.0
+subscriber_id   str        0          0.0
+recharge_date   str        0          0.0
+amount_inr      str        0          0.0
+status          str        0          0.0
+channel         str        0          0.0
+
+-- raw audit figures
+subscribers rows 2415 | exact duplicate rows 15 | distinct ids 2400
+blank age 99 | age outside 10-100 6 | blank payment_mode 116
+distinct raw city spellings 22 | distinct raw auto_renew 6 | blank next_cycle_recharge_inr 516
+recharges rows 13055 | exact duplicate rows 60 | distinct recharge_id 12995 | non-numeric amount_inr 366 | distinct raw status 6 | orphan subscriber_id rows 10
+
+-- clean subscribers: 2400 rows
+city
+Mumbai       524
+Delhi        436
+Chennai      391
+Bengaluru    386
+Hyderabad    262
+Pune         245
+Kolkata      156
+auto_renew
+No     1355
+Yes    1045
+missing age 104 | missing payment_mode 114 | churned 514 (21.42%)
+
+-- clean recharges: 12985 rows | statuses {'success': 11442, 'failed': 1422, 'pending': 121} | missing amount 0
+
+-- query 1
+   plan_name  subscribers  churned  churn_pct
+  Basic Lite          304       80      26.32
+       Basic          521      134      25.72
+    Standard          573      131      22.86
+ Standard HD          420       86      20.48
+     Premium          354       57      16.10
+Premium Plus          228       26      11.40
+
+-- query 2
+payment_mode  success  failed  failed_pct
+  NetBanking      967     127       11.52
+        Cash     2164     283       11.46
+        Card     1994     250       11.04
+         UPI     5765     697       10.68
+     Unknown      552      65       10.43
+
+-- query 3
+subscriber_id  failed  rnk
+      TP00387       5    1
+      TP00909       5    1
+      TP00326       4    3
+      TP00666       4    3
+      TP00760       4    3
+
+-- query 4
+     city  churned  subscribers  avg_tenure  avg_monthly_recharge
+Bengaluru        0          303       25.20                587.30
+Bengaluru        1           83       17.52                518.77
+  Chennai        0          296       22.80                580.56
+  Chennai        1           95       15.98                465.72
+    Delhi        0          352       23.74                580.28
+    Delhi        1           84       15.49                520.18
+Hyderabad        0          199       25.92                594.55
+Hyderabad        1           63       19.79                499.13
+  Kolkata        0          130       24.22                571.93
+  Kolkata        1           26       15.81                523.12
+   Mumbai        0          412       23.63                552.29
+   Mumbai        1          112       15.82                475.10
+     Pune        0          194       24.56                554.06
+     Pune        1           51       12.73                519.94

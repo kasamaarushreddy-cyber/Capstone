@@ -1,0 +1,57 @@
+K | inertia | silhouette
+2 | 3728.2 | 0.420
+3 | 2813.0 | 0.346
+4 | 2193.9 | 0.340
+5 | 1781.1 | 0.343
+6 | 1502.5 | 0.344
+7 | 1292.8 | 0.364
+8 | 1191.4 | 0.336
+            size  tenure  hours  recharge  churn      segment_name                                                                                            action
+segment_id                                                                                                                                                          
+0            593   23.58   7.08    301.33   0.22     Value Seekers                                Grow: low-price add-on bundles and an upgrade path to Standard HD.
+1            543   34.16  22.24    559.73   0.13  Loyal Households                                Nurture: loyalty rewards, upsell a pack matched to family viewing.
+2            480   34.20  33.64    942.32   0.11           Premium                                   Protect: priority support, early access to HD / sports add-ons.
+3            784    6.32  14.85    513.51   0.33           At-Risk  Intervene: auto-renew setup, retention offer on first sign of failed recharges or support calls.
+new subscriber scaled: [-1.2063 -0.3226 -0.1429] | distances per centroid: [1.708 2.094 3.117 0.153] | nearest by hand: 3 -> At-Risk | kmeans.predict: 3
+                        hours_watched_per_week  hd_hours_per_week  sports_hours_per_week  channels_watched
+hours_watched_per_week                   1.000              0.979                  0.947             0.938
+hd_hours_per_week                        0.979              1.000                  0.927             0.921
+sports_hours_per_week                    0.947              0.927                  1.000             0.891
+channels_watched                         0.938              0.921                  0.891             1.000
+pair > 0.9: hours_watched_per_week - hd_hours_per_week = 0.979
+pair > 0.9: hours_watched_per_week - sports_hours_per_week = 0.947
+pair > 0.9: hours_watched_per_week - channels_watched = 0.938
+pair > 0.9: hd_hours_per_week - sports_hours_per_week = 0.927
+pair > 0.9: hd_hours_per_week - channels_watched = 0.921
+spend model rows train/test: 1508 378
+Linear: alpha None | CV R2 0.9941 | test R2 0.9930 MAE 20.16 RMSE 24.70
+Ridge: alpha 0.01 | CV R2 0.9941 | test R2 0.9930 MAE 20.16 RMSE 24.70
+Lasso: alpha 0.1 | CV R2 0.9941 | test R2 0.9930 MAE 20.11 RMSE 24.65
+Lasso coefficients:
+monthly_recharge_inr      269.600
+tenure_months               0.000
+hours_watched_per_week     -0.000
+hd_hours_per_week          30.980
+sports_hours_per_week      23.867
+channels_watched            0.000
+support_calls_90d          -0.931
+Lasso exactly zero: ['tenure_months', 'hours_watched_per_week', 'channels_watched']
+LinearRegression: coef of hours_watched_per_week across 5 subsamples [-5.73 -1.71 -4.84 -7.74 -4.73] | std ddof=0 1.945 | ddof=1 2.175
+Ridge(alpha=30): coef of hours_watched_per_week across 5 subsamples [13.26 15.55 13.58 13.02 13.79] | std ddof=0 0.896 | ddof=1 1.001
+subscriber_id  churn_probability  predicted_next_recharge_inr  revenue_at_risk_inr     segment_name  churned
+      TP00798              0.818                      973.555              795.995          Premium        1
+      TP02346              0.727                     1012.065              735.795          Premium        1
+      TP02228              0.583                     1194.096              695.887          Premium        1
+      TP00923              0.532                     1298.758              690.812          Premium        1
+      TP00986              0.705                      908.657              640.195          At-Risk        1
+      TP00453              0.576                     1037.072              597.152          At-Risk        1
+      TP00061              0.689                      866.387              596.668          At-Risk        1
+      TP01620              0.653                      893.394              583.633          At-Risk        1
+      TP00188              0.657                      784.090              515.325 Loyal Households        1
+      TP02317              0.443                     1116.045              494.271          Premium        1
+      TP01548              0.366                     1320.746              483.714          Premium        0
+      TP01015              0.402                     1195.126              480.604          Premium        0
+      TP00834              0.651                      726.822              473.372          At-Risk        1
+      TP00447              0.443                     1059.248              469.761          At-Risk        0
+      TP02113              0.745                      621.593              463.346 Loyal Households        1
+top-15 revenue at risk sum INR 8,716.53 | churned among 15: 12

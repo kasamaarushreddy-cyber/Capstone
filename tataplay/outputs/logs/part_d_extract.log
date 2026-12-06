@@ -1,0 +1,7 @@
+"3" -> 3 (converted to int)
+urgency=9: ValidationError field=urgency type=less_than_equal
+category="refund": ValidationError field=category type=literal_error
+outcomes: {'valid': 118, 'valid_after_1_retry': 28, 'manual_review': 4}
+first-attempt failures: 32 {'chatty_not_json': 12, 'schema_urgency': 6, 'schema_category': 10, 'unreadable': 4}
+recovered rate limits: 23
+valid records: 146 | wants_refund true: 31 | null subscriber_id: 75
